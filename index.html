@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💘</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#EB5487,#F2E6EB);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+overflow:hidden;
+transition:0.6s;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:20px;
+width:90%;
+max-width:400px;
+position:relative;
+min-height:250px; /* 🔥 reduced from 400px */
+}
+
+button{
+padding:12px 18px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:15px;
+cursor:pointer;
+}
+
+.primary{background:#ff4b91;color:white;}
+.secondary{background:#888;color:white;}
+
+.envelope{
+width:80px;
+height:60px;
+background:#ff4b91;
+margin:10px auto;
+position:relative;
+cursor:pointer;
+border-radius:5px;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:0;
+height:0;
+border-left:40px solid transparent;
+border-right:40px solid transparent;
+border-bottom:30px solid #ff79a8;
+}
+
+.message{
+display:none;
+margin-top:10px;
+font-size:14px;
+}
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+background:red;
+top:-10px;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="box"></div>
+
+<script>
+
+function start(){
+document.getElementById("box").innerHTML=`
+<h3>I love you.</h3>
+<p>These 9 months have genuinely been the best of my life.</p>
+<button class="primary" onclick="next1()">Continue</button>
+`;
+}
+start();
+
+function next1(){
+document.getElementById("box").innerHTML=`
+<p>I know you once said you'd love to get proposed to...</p>
+<button class="primary" onclick="proposal()">So...</button>
+`;
+}
+
+function proposal(){
+document.getElementById("box").innerHTML=`
+<h2>Will you be my boyfriend? 🥹</h2>
+<button class="primary" onclick="blackout()">Yes</button>
+<button class="secondary" onclick="noResponse()">No</button>
+`;
+}
+
+/* 🔥 NEW NO RESPONSE */
+function noResponse(){
+document.getElementById("box").innerHTML=`
+<h2>SHUT UP 🙄</h2>
+`;
+
+setTimeout(()=>{
+proposal();
+},1500);
+}
+
+/* 🌑 BLACKOUT MOMENT */
+function blackout(){
+document.body.style.background="black";
+document.getElementById("box").innerHTML=`
+<h2 style="color:white">Imagine if we never met.</h2>
+`;
+
+setTimeout(()=>{
+document.getElementById("box").innerHTML=`
+<h2 style="color:white">Yeah... I don't want that reality.</h2>
+`;
+},2000);
+
+setTimeout(()=>{
+document.body.style.background="linear-gradient(135deg,#ff9a9e,#fad0c4)";
+showYes();
+},4000);
+}
+
+/* 💘 YES BUTTON */
+function showYes(){
+document.getElementById("box").innerHTML=`
+<h2>You still here?</h2>
+<button class="primary" onclick="finalYes()">YES 💘</button>
+`;
+}
+
+/* 🎉 CONFETTI + PARAGRAPH */
+function finalYes(){
+confetti();
+
+document.getElementById("box").innerHTML=`
+<h2>I choose you. Always.</h2>
+
+<p>
+Hi baby doll, I love you so much and I was so bored all day that I just wanted to make something special and cute for you. I thought of giving you this on our 9th month but im gonna get my results for UCEED on 6th, and bhagwanji na kare if Im upset I dont want to ruin that day. I just want you to know that you are the best boyfriend in this whole entire world and I will always love you for handling my mood swings. I know things are always tough for you but you always get through them. I promise to be more understanding and patient with you. You are the cutest, sweetest, most amazing person that I have ever met and especially loved. I cant wait to spend so many more years with you. I love you <3
+</p>
+
+<h3>Open your letters 💌</h3>
+
+<div class="envelope" onclick="openLetter(1)"></div>
+<div class="message" id="msg1">
+You are the strongest person ever.
+</div>
+
+<div class="envelope" onclick="openLetter(2)"></div>
+<div class="message" id="msg2">
+You are the best boyfriend, son, friend, brother and everything else. 
+</div>
+
+<div class="envelope" onclick="openLetter(3)"></div>
+<div class="message" id="msg3">
+I love you from the negative infinity to positive infinity, to the universe and back infinite times.
+</div>
+`;
+}
+
+function openLetter(num){
+let msg=document.getElementById("msg"+num);
+msg.style.display = msg.style.display === "block" ? "none" : "block";
+}
+
+/* 🎉 CONFETTI FUNCTION */
+function confetti(){
+for(let i=0;i<100;i++){
+let conf=document.createElement("div");
+conf.className="confetti";
+conf.style.background="hsl("+Math.random()*360+",100%,50%)";
+conf.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(conf);
+
+let fall=setInterval(()=>{
+conf.style.top=(conf.offsetTop+5)+"px";
+if(conf.offsetTop>window.innerHeight){
+clearInterval(fall);
+conf.remove();
+}
+},20);
+}
+}
+
+</script>
+
+</body>
+</html>
